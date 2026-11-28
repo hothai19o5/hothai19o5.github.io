@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Portfolio của Hồ Xuân Thái — Java Backend Developer (Spring Boot), Hà Nội. Dự án IoT công nghiệp, nền tảng AI/RAG và hệ thống campaign viễn thông." />
+    <link rel="icon" href="data:," />
+    <title>Hồ Xuân Thái — Backend Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f5f2;
+        --bg-soft: #eceee9;
+        --surface: #ffffff;
+        --surface-2: #f8f9f6;
+        --ink: #182019;
+        --ink-2: #45514a;
+        --ink-3: #6d7a71;
+        --line: #dde1da;
+        --accent: #0c6b5c;
+        --accent-strong: #095446;
+        --accent-soft: #e2f0ec;
+        --amber: #b45309;
+        --amber-soft: #fdf0dd;
+        --code-bg: #131a16;
+        --code-ink: #d7e5dc;
+        --code-dim: #7f968a;
+        --code-key: #7dd3a8;
+        --code-str: #f0c078;
+        --shadow: 0 1px 2px rgba(24, 32, 25, .05), 0 10px 30px -18px rgba(24, 32, 25, .25);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e130f;
+          --bg-soft: #131a15;
+          --surface: #161e18;
+          --surface-2: #1a231c;
+          --ink: #e9efe9;
+          --ink-2: #b3c0b5;
+          --ink-3: #84937f;
+          --line: #2a352c;
+          --accent: #3ec9ab;
+          --accent-strong: #6fe0c6;
+          --accent-soft: #173028;
+          --amber: #f0b35e;
+          --amber-soft: #2e2413;
+          --code-bg: #0a0f0b;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -18px rgba(0,0,0,.7);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); }
+      button { font: inherit; cursor: pointer; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Top nav ---------- */
+      .topnav {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topnav .wrap { display: flex; align-items: center; gap: 8px; min-height: 56px; overflow-x: auto; scrollbar-width: none; }
+      .topnav .wrap::-webkit-scrollbar { display: none; }
+      .topnav .brand {
+        font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 14px;
+        color: var(--ink); text-decoration: none; white-space: nowrap; margin-right: 10px;
+        padding: 10px 4px;
+      }
+      .topnav .brand span { color: var(--accent); }
+      .topnav a.navlink {
+        color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 500;
+        padding: 10px 12px; border-radius: 8px; white-space: nowrap; min-height: 40px;
+        display: inline-flex; align-items: center;
+      }
+      .topnav a.navlink:hover { color: var(--ink); background: var(--bg-soft); }
+      .topnav .spacer { flex: 1; }
+      .topnav a.cta {
+        background: var(--accent); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
+        padding: 9px 16px; border-radius: 9px; white-space: nowrap; min-height: 40px;
+        display: inline-flex; align-items: center;
+      }
+      @media (prefers-color-scheme: dark) { .topnav a.cta { color: #06231c; } }
+      .topnav a.cta:hover { background: var(--accent-strong); }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 56px 0 44px; }
+      .hero-grid { display: grid; grid-template-columns: 1.25fr .85fr; gap: 40px; align-items: start; }
+      .hero .role-line {
+        font-family: "JetBrains Mono", monospace; font-size: 13.5px; color: var(--accent);
+        display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+      }
+      .hero .role-line::before { content: ""; width: 26px; height: 2px; background: var(--accent); display: inline-block; }
+      .hero h1 { font-size: clamp(38px, 6vw, 56px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px; }
+      .hero .jobtitle { font-size: clamp(19px, 3vw, 24px); font-weight: 600; color: var(--ink-2); margin: 0 0 18px; }
+      .hero .jobtitle b { color: var(--accent); font-weight: 700; }
+      .hero .lead { color: var(--ink-2); font-size: 16.5px; max-width: 56ch; margin: 0 0 26px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+        padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 15px;
+        text-decoration: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        transition: border-color .15s, background .15s, transform .15s;
+      }
+      .btn:hover { border-color: var(--accent); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn.primary { color: #06231c; } }
+      .btn.primary:hover { background: var(--accent-strong); }
+      .btn svg { width: 17px; height: 17px; flex: none; }
+      .contact-row { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; color: var(--ink-2); }
+      .contact-row span, .contact-row a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); text-decoration: none; min-height: 36px; }
+      .contact-row a:hover { color: var(--accent); }
+      .contact-row svg { width: 16px; height: 16px; color: var(--ink-3); flex: none; }
+
+      .code-card {
+        background: var(--code-bg); border-radius: var(--radius); padding: 20px 22px;
+        font-family: "JetBrains Mono", monospace; font-size: 13.5px; line-height: 1.75;
+        color: var(--code-ink); box-shadow: var(--shadow); overflow-x: auto;
+      }
+      .code-card .dots { display: flex; gap: 7px; margin-bottom: 14px; }
+      .code-card .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+      .code-card .dots i:nth-child(1) { background: #e0655a; }
+      .code-card .dots i:nth-child(2) { background: #e8b34b; }
+      .code-card .dots i:nth-child(3) { background: #4caf7d; }
+      .code-card pre { margin: 0; white-space: pre; }
+      .code-card .k { color: var(--code-key); }
+      .code-card .s { color: var(--code-str); }
+      .code-card .c { color: var(--code-dim); }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 40px; }
+      .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+      .stat .num { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; }
+      .stat .num em { font-style: normal; color: var(--accent); }
+      .stat .lbl { font-size: 13px; color: var(--ink-3); margin-top: 3px; line-height: 1.45; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 44px 0 8px; scroll-margin-top: 76px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; }
+      .sec-head .no { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); font-weight: 600; }
+      .sec-head h2 { font-size: clamp(24px, 4vw, 30px); font-weight: 800; letter-spacing: -0.015em; margin: 0; }
+      .sec-head .rule { flex: 1; height: 1px; background: var(--line); transform: translateY(-4px); }
+
+      .about-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; box-shadow: var(--shadow); }
+      .about-card p { margin: 0; color: var(--ink-2); font-size: 16.5px; }
+      .about-card p + p { margin-top: 12px; }
+      .about-card strong { color: var(--ink); }
+
+      /* Skills */
+      .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .skill {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 18px 20px;
+      }
+      .skill h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 9px; }
+      .skill h3 svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+      .skill p { margin: 0; font-size: 14.5px; color: var(--ink-2); line-height: 1.6; }
+      .skill.wide { grid-column: 1 / -1; }
+
+      /* Experience + education timeline */
+      .timeline { position: relative; }
+      .t-item { display: grid; grid-template-columns: 168px 1fr; gap: 24px; padding: 22px 0; border-top: 1px solid var(--line); }
+      .t-item:first-child { border-top: none; padding-top: 4px; }
+      .t-date { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--amber); font-weight: 600; padding-top: 4px; white-space: nowrap; }
+      .t-body h3 { margin: 0; font-size: 19px; font-weight: 700; }
+      .t-body .org { color: var(--accent); font-weight: 600; font-size: 15px; margin: 2px 0 10px; }
+      .t-body ul { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
+      .t-body ul li { margin: 5px 0; }
+      .t-body ul li::marker { color: var(--accent); }
+      .edu-note { display: inline-block; background: var(--amber-soft); color: var(--amber); font-weight: 600; font-size: 13.5px; border-radius: 999px; padding: 4px 12px; margin-top: 6px; }
+
+      /* Projects */
+      .project {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+        box-shadow: var(--shadow); overflow: hidden; margin-bottom: 26px;
+      }
+      .project-main { display: grid; grid-template-columns: 400px 1fr; }
+      .project-body { padding: 26px 28px 24px; min-width: 0; }
+      .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+      .project h3 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+      .project .subtitle { color: var(--ink-2); font-size: 15px; margin: 3px 0 0; }
+      .date-badge {
+        font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 600; color: var(--amber);
+        background: var(--amber-soft); border-radius: 999px; padding: 5px 12px; white-space: nowrap; flex: none;
+      }
+      .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 4px; }
+      .tag {
+        font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 500;
+        background: var(--accent-soft); color: var(--accent-strong); border-radius: 7px; padding: 4px 10px;
+      }
+      @media (prefers-color-scheme: dark) { .tag { color: var(--accent); } }
+      .project ul.points { margin: 12px 0 0; padding-left: 20px; color: var(--ink-2); font-size: 15px; }
+      .project ul.points li { margin: 7px 0; }
+      .project ul.points li::marker { color: var(--accent); }
+      .project ul.points b { color: var(--ink); font-weight: 600; }
+      .more-wrap { display: none; }
+      .more-wrap.open { display: block; }
+      .toggle-more {
+        margin-top: 14px; background: none; border: 1px solid var(--line); color: var(--accent);
+        border-radius: 9px; padding: 8px 16px; min-height: 40px; font-weight: 600; font-size: 14px;
+        display: inline-flex; align-items: center; gap: 7px;
+      }
+      .toggle-more:hover { border-color: var(--accent); }
+      .toggle-more svg { width: 15px; height: 15px; transition: transform .2s; }
+      .toggle-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+      /* Media gallery — 1 hoặc nhiều ảnh + video cho mỗi dự án */
+      .media-gallery {
+        display: flex; flex-direction: column; min-height: 100%;
+        background: var(--surface-2); border-right: 1px solid var(--line);
+      }
+      .gallery-stage {
+        position: relative; flex: 1; min-height: 248px; overflow: hidden;
+        background:
+          repeating-linear-gradient(45deg, transparent 0 14px, color-mix(in srgb, var(--accent) 4%, transparent) 14px 15px),
+          var(--surface-2);
+      }
+      .gallery-empty {
+        position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 8px; padding: 26px 22px; text-align: center;
+      }
+      .gallery-empty .slot-icon {
+        width: 54px; height: 54px; border-radius: 14px; border: 1.5px dashed var(--accent);
+        display: flex; align-items: center; justify-content: center; color: var(--accent); background: var(--surface);
+      }
+      .gallery-empty .slot-icon svg { width: 24px; height: 24px; }
+      .gallery-empty .slot-title { font-weight: 700; font-size: 15px; color: var(--ink); line-height: 1.35; }
+      .gallery-empty .slot-hint { font-size: 13px; color: var(--ink-3); max-width: 30ch; line-height: 1.55; }
+      .gallery-empty .slot-types { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 2px; }
+      .gallery-empty .slot-types span {
+        font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .02em;
+        background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); border-radius: 999px; padding: 3px 9px;
+      }
+      .gallery-view { position: absolute; inset: 0; display: none; background: #0b100c; }
+      .media-gallery.has-media .gallery-view { display: block; }
+      .media-gallery.has-media .gallery-empty { display: none; }
+      .gallery-view img, .gallery-view video {
+        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b100c; display: none;
+      }
+      .gallery-view img.active, .gallery-view video.active { display: block; }
+      .gallery-view video { object-fit: contain; }
+      .gallery-nav {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+        width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+        background: rgba(10,16,12,.62); color: #fff; display: none; align-items: center; justify-content: center;
+        backdrop-filter: blur(4px);
+      }
+      .gallery-nav:hover { background: rgba(10,16,12,.85); }
+      .gallery-nav svg { width: 18px; height: 18px; }
+      .gallery-nav.prev { left: 10px; } .gallery-nav.next { right: 10px; }
+      .media-gallery.has-multiple .gallery-nav { display: inline-flex; }
+      .gallery-topbar {
+        position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: none;
+        align-items: center; justify-content: space-between; padding: 10px 10px 18px;
+        background: linear-gradient(rgba(8,12,9,.68), transparent); color: #fff;
+      }
+      .media-gallery.has-media .gallery-topbar { display: flex; }
+      .gallery-counter {
+        font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600;
+        background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 4px 10px;
+      }
+      .gallery-type-badge {
+        font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 4px 9px;
+        display: inline-flex; align-items: center; gap: 5px;
+      }
+      .gallery-type-badge svg { width: 12px; height: 12px; }
+      .gallery-caption {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 18px 12px 10px;
+        background: linear-gradient(transparent, rgba(8,12,9,.72)); color: #fff; font-size: 12.5px; font-weight: 500;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+      }
+      /* Thumbnails */
+      .gallery-thumbs {
+        display: none; gap: 8px; padding: 10px; overflow-x: auto; scrollbar-width: thin;
+        background: var(--surface); border-top: 1px solid var(--line);
+      }
+      .media-gallery.has-media .gallery-thumbs { display: flex; }
+      .thumb {
+        position: relative; flex: 0 0 68px; width: 68px; height: 48px; border-radius: 8px; overflow: hidden;
+        border: 2px solid transparent; background: #111; cursor: pointer; padding: 0;
+      }
+      .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+      .thumb.is-active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+      .thumb .thumb-play {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        background: rgba(0,0,0,.32); color: #fff;
+      }
+      .thumb .thumb-play svg { width: 18px; height: 18px; }
+      .thumb .thumb-remove {
+        position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%;
+        background: rgba(0,0,0,.72); color: #fff; border: none; font-size: 13px; line-height: 1;
+        display: flex; align-items: center; justify-content: center; opacity: 0;
+      }
+      .thumb:hover .thumb-remove { opacity: 1; }
+      /* Footer actions */
+      .gallery-footer {
+        display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        padding: 10px; background: var(--surface); border-top: 1px solid var(--line);
+      }
+      .gallery-add {
+        position: relative; display: inline-flex; align-items: center; gap: 7px;
+        font-size: 13.5px; font-weight: 600; color: var(--accent);
+        border: 1px solid var(--accent); border-radius: 8px; padding: 7px 13px; background: var(--surface);
+        min-height: 38px; cursor: pointer;
+      }
+      .gallery-add:hover { background: var(--accent-soft); }
+      .gallery-add svg { width: 15px; height: 15px; }
+      .gallery-add input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+      .gallery-clear {
+        font-size: 13px; font-weight: 600; color: var(--ink-2); background: none; border: 1px solid var(--line);
+        border-radius: 8px; padding: 7px 11px; min-height: 38px; display: none;
+      }
+      .media-gallery.has-media .gallery-clear { display: inline-flex; align-items: center; }
+      .gallery-clear:hover { border-color: #c0392b; color: #c0392b; }
+      .gallery-meta { font-size: 12.5px; color: var(--ink-3); margin-left: auto; white-space: nowrap; }
+      .gallery-dots { display: none; justify-content: center; gap: 6px; padding: 8px 0 2px; }
+      .gallery-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); display: block; }
+      .gallery-dots i.on { background: var(--accent); }
+
+      /* Contact / footer */
+      .contact-card {
+        background: var(--code-bg); color: var(--code-ink); border-radius: 18px;
+        padding: 36px 34px; margin: 44px 0 0; display: grid; grid-template-columns: 1.2fr .8fr; gap: 30px;
+      }
+      .contact-card h2 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 32px); font-weight: 800; color: #fff; letter-spacing: -0.015em; }
+      .contact-card p { margin: 0; color: #a9bcb0; font-size: 15.5px; max-width: 46ch; }
+      .contact-list { display: flex; flex-direction: column; gap: 10px; }
+      .contact-item {
+        display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,.05);
+        border: 1px solid rgba(255,255,255,.1); border-radius: 11px; padding: 10px 12px 10px 16px; min-height: 52px;
+      }
+      .contact-item .ci-text { flex: 1; min-width: 0; }
+      .contact-item .ci-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: #7f968a; font-weight: 600; }
+      .contact-item .ci-value { font-size: 15px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .contact-item a.ci-value { text-decoration: none; }
+      .contact-item a.ci-value:hover { color: var(--code-key); }
+      .copy-btn {
+        flex: none; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #d7e5dc;
+        border-radius: 8px; min-height: 38px; min-width: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        font-size: 13px; font-weight: 600; padding: 6px 10px;
+      }
+      .copy-btn:hover { background: rgba(255,255,255,.16); }
+      .copy-btn svg { width: 15px; height: 15px; }
+      footer { padding: 26px 0 40px; text-align: center; color: var(--ink-3); font-size: 13.5px; }
+      footer .fmono { font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
+
+      .toast {
+        position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+        background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600;
+        padding: 11px 20px; border-radius: 999px; opacity: 0; pointer-events: none;
+        transition: opacity .2s, transform .2s; z-index: 100; box-shadow: var(--shadow);
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+        .project-main { grid-template-columns: 1fr; }
+        .media-gallery { border-right: none; border-bottom: 1px solid var(--line); }
+        .gallery-stage { min-height: 260px; aspect-ratio: 16 / 10; }
+        .contact-card { grid-template-columns: 1fr; padding: 28px 22px; }
+        .stats { grid-template-columns: repeat(2, 1fr); }
+      }
+      @media (max-width: 640px) {
+        .hero { padding: 36px 0 30px; }
+        .skills { grid-template-columns: 1fr; }
+        .code-card { font-size: 12px; padding: 16px 18px; line-height: 1.7; }
+        .topnav .brand { display: none; }
+        .topnav a.navlink { padding: 10px 8px; font-size: 13.5px; }
+        .topnav a.navlink.hide-sm { display: none; }
+        .topnav a.cta { padding: 9px 13px; }
+        .t-item { grid-template-columns: 1fr; gap: 4px; }
+        .t-date { padding-top: 0; }
+        .project-body { padding: 20px 18px; }
+        .project-top { flex-direction: column; gap: 8px; }
+        .about-card { padding: 20px; }
+        section { padding-top: 34px; }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="topnav" aria-label="Điều hướng chính">
+      <div class="wrap">
+        <a class="brand" href="#top">hxt<span>.dev</span></a>
+        <a class="navlink hide-sm" href="#gioi-thieu">Giới thiệu</a>
+        <a class="navlink" href="#ky-nang">Kỹ năng</a>
+        <a class="navlink" href="#kinh-nghiem">Kinh nghiệm</a>
+        <a class="navlink" href="#du-an">Dự án</a>
+        <a class="navlink hide-sm" href="#hoc-van">Học vấn</a>
+        <span class="spacer"></span>
+        <a class="cta" href="mailto:thai.hx04@gmail.com">Liên hệ</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <p class="role-line">// xin chào, tôi là</p>
+            <h1>Hồ Xuân Thái</h1>
+            <p class="jobtitle">Java <b>Backend Developer</b> — Spring Boot</p>
+            <p class="lead">Hơn một năm kinh nghiệm xây dựng backend hoàn chỉnh cho hệ thống IoT công nghiệp và nền tảng nội dung tích hợp AI: thiết kế RESTful API, xử lý bất đồng bộ và các luồng nghiệp vụ đòi hỏi độ tin cậy cao.</p>
+            <div class="hero-actions">
+              <a class="btn primary" href="mailto:thai.hx04@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                Gửi email
+              </a>
+              <a class="btn" href="#du-an">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>
+                Xem dự án
+              </a>
+              <button class="btn" type="button" data-copy="thai.hx04@gmail.com" data-copy-label="email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Sao chép email
+              </button>
+            </div>
+            <div class="contact-row">
+              <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Hà Nội, Việt Nam
+              </span>
+              <a href="mailto:thai.hx04@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                thai.hx04@gmail.com
+              </a>
+              <a href="tel:+84399549318">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +84 399 549 318
+              </a>
+            </div>
+          </div>
+          <div class="code-card" aria-label="Thông tin nhanh dạng mã nguồn">
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <pre><span class="c">// developer.profile</span>
+<span class="k">record</span> Developer(
+  String name  = <span class="s">"Hồ Xuân Thái"</span>,
+  String role  = <span class="s">"Backend Developer"</span>,
+  String stack = <span class="s">"Java 21 · Spring Boot"</span>,
+  String[] focus = {
+    <span class="s">"RESTful API"</span>, <span class="s">"Outbox"</span>,
+    <span class="s">"MQTT · Kafka"</span>, <span class="s">"RAG / AI"</span>
+  },
+  String base  = <span class="s">"Hà Nội"</span>
+) {}</pre>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="num">1<em>+</em> năm</div><div class="lbl">Kinh nghiệm Backend Java tại Itelecom</div></div>
+          <div class="stat"><div class="num">4 dự án</div><div class="lbl">IoT công nghiệp, AI/RAG, viễn thông, GPS tracking</div></div>
+          <div class="stat"><div class="num">3.72<em>/4.0</em></div><div class="lbl">CPA Kỹ thuật máy tính — ĐH Bách khoa Hà Nội</div></div>
+          <div class="stat"><div class="num">Java <em>21·24</em></div><div class="lbl">Spring Boot, WebFlux, virtual thread</div></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="gioi-thieu">
+        <div class="sec-head"><span class="no">01</span><h2>Giới thiệu</h2><span class="rule"></span></div>
+        <div class="about-card">
+          <p>Java Backend Developer với hơn một năm kinh nghiệm <strong>phân tích yêu cầu, thiết kế và phát triển ứng dụng bằng Java 21/Spring Boot</strong>. Có kinh nghiệm xây dựng backend hoàn chỉnh theo hướng module hóa, thiết kế RESTful API/JSON, làm việc với MySQL/PostgreSQL và triển khai các luồng xử lý bất đồng bộ, tin cậy.</p>
+          <p>Chủ động lập kế hoạch, cập nhật tiến độ, review, kiểm thử, phát hành và phối hợp với frontend, QA, DevOps để xử lý vấn đề. Có khả năng đọc hiểu tài liệu tiếng Anh, nghiên cứu công nghệ mới và đề xuất giải pháp kỹ thuật phù hợp với sản phẩm.</p>
+        </div>
+      </section>
+
+      <section id="ky-nang">
+        <div class="sec-head"><span class="no">02</span><h2>Kỹ năng kỹ thuật</h2><span class="rule"></span></div>
+        <div class="skills">
+          <div class="skill">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Java Core &amp; Backend</h3>
+            <p>Java 21, OOP, multithreading, virtual thread, Java Socket, Groovy; Spring Boot 3.5, Spring Data JPA, Spring Security</p>
+          </div>
+          <div class="skill">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>Thiết kế phần mềm</h3>
+            <p>Module hóa, design patterns, RESTful API, transaction, state machine, event-driven architecture, microservices</p>
+          </div>
+          <div class="skill">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Web service &amp; dữ liệu</h3>
+            <p>REST, JSON, SSE, WebSocket/JSON-RPC, MQTT; JWT, HMAC, Apache POI</p>
+          </div>
+          <div class="skill">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Cơ sở dữ liệu</h3>
+            <p>MariaDB/MySQL, PostgreSQL, InfluxDB, Liquibase</p>
+          </div>
+          <div class="skill">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="m14 10 7-7"/><path d="m3 21 7-7"/></svg>Cache &amp; Message Queue</h3>
+            <p>Cache dữ liệu/result theo key và content hash; RabbitMQ, Kafka</p>
+          </div>
+          <div class="skill">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Xử lý tin cậy</h3>
+            <p>Transactional Outbox, idempotency, retry/backoff, timeout, checkpoint, worker thread</p>
+          </div>
+          <div class="skill">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Công cụ &amp; hệ thống</h3>
+            <p>Git, Docker, Docker Compose, CI/CD; Linux, Windows; kiến thức cơ bản về network/TCP/IP</p>
+          </div>
+          <div class="skill">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Quy trình &amp; phối hợp</h3>
+            <p>Agile/Kanban, lập kế hoạch và cập nhật tiến độ; code review, kiểm thử, theo dõi log/metric, xử lý lỗi sau phát hành</p>
+          </div>
+          <div class="skill wide">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>Khác</h3>
+            <p>React, TypeScript; đọc hiểu tài liệu kỹ thuật tiếng Anh</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="kinh-nghiem">
+        <div class="sec-head"><span class="no">03</span><h2>Kinh nghiệm làm việc</h2><span class="rule"></span></div>
+        <div class="timeline">
+          <article class="t-item">
+            <div class="t-date">06/2025 — Hiện tại</div>
+            <div class="t-body">
+              <h3>Java Backend Developer</h3>
+              <p class="org">Itelecom</p>
+              <ul>
+                <li>Phân tích và tổng hợp yêu cầu, lập kế hoạch triển khai; thiết kế dữ liệu, RESTful API và phát triển các module backend Java 21/Spring Boot cho hệ thống IoT công nghiệp và nền tảng nội dung tích hợp AI.</li>
+                <li>Xây dựng các ứng dụng backend xuyên suốt từ xác thực, phân quyền, nghiệp vụ đến xử lý nền; module hóa tính năng và áp dụng OOP/design patterns để tăng khả năng mở rộng, bảo trì.</li>
+                <li>Theo dõi và cập nhật tiến độ; tham gia review mã nguồn, kiểm thử, phát hành, giám sát log/metric và phối hợp với frontend, QA, DevOps để đánh giá, xử lý lỗi sau triển khai.</li>
+                <li>Chủ động nghiên cứu, đánh giá thư viện và công nghệ tích hợp; đề xuất giải pháp về độ tin cậy, hiệu năng và trải nghiệm vận hành cho sản phẩm.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="du-an">
+        <div class="sec-head"><span class="no">04</span><h2>Dự án tiêu biểu</h2><span class="rule"></span></div>
+        <p style="margin:-8px 0 20px;color:var(--ink-3);font-size:14.5px;max-width:68ch;">Mỗi dự án có gallery riêng: hiển thị <strong style="color:var(--ink-2)">1 hoặc nhiều ảnh</strong>, và <strong style="color:var(--ink-2)">cả video</strong> (MP4/WebM). Bấm <em>Thêm ảnh / video</em>, chọn nhiều file cùng lúc hoặc kéo-thả vào khung — dùng nút ‹ ›, thumbnail hoặc vuốt để chuyển media.</p>
+
+        <article class="project">
+          <div class="project-main">
+            <div class="media-gallery" data-gallery data-title="BPIS">
+              <div class="gallery-stage">
+                <div class="gallery-empty">
+                  <span class="slot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
+                  <span class="slot-title">Media dự án BPIS</span>
+                  <span class="slot-hint">Thêm 1 hoặc nhiều ảnh giao diện, kiến trúc hệ thống — hoặc video demo. Chọn nhiều file cùng lúc được.</span>
+                  <span class="slot-types"><span>ẢNH</span><span>VIDEO MP4 / WEBM</span><span>NHIỀU FILE</span></span>
+                </div>
+                <div class="gallery-view">
+                  <img class="gallery-main-img" alt="Media dự án BPIS — Nền tảng quản lý vận hành nhà máy điện" />
+                  <video class="gallery-main-video" controls playsinline preload="metadata" aria-label="Video dự án BPIS"></video>
+                  <div class="gallery-topbar"><span class="gallery-counter">1 / 1</span><span class="gallery-type-badge">Ảnh</span></div>
+                  <button class="gallery-nav prev" type="button" aria-label="Media trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <button class="gallery-nav next" type="button" aria-label="Media tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+                  <div class="gallery-caption"></div>
+                </div>
+              </div>
+              <div class="gallery-thumbs" aria-label="Danh sách ảnh và video dự án BPIS"></div>
+              <div class="gallery-footer">
+                <label class="gallery-add"><input type="file" accept="image/*,video/*" multiple aria-label="Thêm ảnh hoặc video dự án BPIS" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Thêm ảnh / video</label>
+                <button class="gallery-clear" type="button">Xoá hết</button>
+                <span class="gallery-meta">Chưa có media</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <div>
+                  <h3>BPIS — Nền tảng quản lý vận hành nhà máy điện</h3>
+                  <p class="subtitle">Backend hoàn chỉnh cho quản lý nhà máy, thiết bị, điểm đo và telemetry thời gian thực</p>
+                </div>
+                <span class="date-badge">06/2025 — Hiện tại</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Java 21 / Groovy</span><span class="tag">Spring Boot 3.5</span><span class="tag">Spring Data JPA</span><span class="tag">Spring Security</span><span class="tag">MariaDB</span><span class="tag">InfluxDB</span><span class="tag">MQTT</span><span class="tag">SSE</span>
+              </div>
+              <ul class="points">
+                <li>Xây dựng ứng dụng backend hoàn chỉnh, module hóa các nhóm chức năng quản lý nhà máy, thiết bị, điểm đo và import tag; triển khai <b>JWT stateless</b>, phân quyền, truy vấn lịch sử, dữ liệu biểu đồ và xuất báo cáo Excel bằng Apache POI.</li>
+                <li>Phát triển chức năng <b>dự báo công suất điện mặt trời</b> từ dữ liệu bức xạ và nhiệt độ theo giờ của Open-Meteo, áp dụng công thức và hệ số cấu hình riêng theo từng nhà máy; nội suy tuyến tính dữ liệu theo giờ thành các mốc 15 phút để hiển thị biểu đồ và xuất báo cáo.</li>
+                <li>Xây dựng <b>pipeline telemetry</b>: chuẩn hóa JSON value/quality/timestamp, cache giá trị mới nhất, gửi batch qua MQTT và lưu chuỗi thời gian vào InfluxDB; phát hiện alarm/trip, lưu sự kiện và đẩy thông báo qua SSE.</li>
+              </ul>
+              <div class="more-wrap">
+                <ul class="points">
+                  <li>Thiết kế <b>đồng bộ cấu hình tin cậy bằng Transactional Outbox</b>: ghi dữ liệu nghiệp vụ và sự kiện trong cùng transaction, gửi command qua WebSocket/JSON-RPC, theo dõi kết quả theo requestId và reload protocol runtime tại gateway.</li>
+                  <li>Xây dựng <b>state machine cho command</b> với timeout 30 giây, exponential backoff tối đa 10 lần; xử lý lệnh trùng bằng command key, hash tham số và result cache để bảo đảm luồng at-least-once có kiểm soát.</li>
+                </ul>
+              </div>
+              <button class="toggle-more" type="button" aria-expanded="false">
+                Xem thêm chi tiết
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-main">
+            <div class="media-gallery" data-gallery data-title="AdaptiveLearning VNPOST">
+              <div class="gallery-stage">
+                <div class="gallery-empty">
+                  <span class="slot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
+                  <span class="slot-title">Media dự án AdaptiveLearning</span>
+                  <span class="slot-hint">Thêm ảnh chatbot, pipeline tạo video/slide — hoặc video MP4 kết quả render. Có thể thêm nhiều file.</span>
+                  <span class="slot-types"><span>ẢNH</span><span>VIDEO MP4 / WEBM</span><span>NHIỀU FILE</span></span>
+                </div>
+                <div class="gallery-view">
+                  <img class="gallery-main-img" alt="Media dự án AdaptiveLearning VNPOST" />
+                  <video class="gallery-main-video" controls playsinline preload="metadata" aria-label="Video dự án AdaptiveLearning VNPOST"></video>
+                  <div class="gallery-topbar"><span class="gallery-counter">1 / 1</span><span class="gallery-type-badge">Ảnh</span></div>
+                  <button class="gallery-nav prev" type="button" aria-label="Media trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <button class="gallery-nav next" type="button" aria-label="Media tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+                  <div class="gallery-caption"></div>
+                </div>
+              </div>
+              <div class="gallery-thumbs" aria-label="Danh sách ảnh và video dự án AdaptiveLearning"></div>
+              <div class="gallery-footer">
+                <label class="gallery-add"><input type="file" accept="image/*,video/*" multiple aria-label="Thêm ảnh hoặc video dự án AdaptiveLearning VNPOST" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Thêm ảnh / video</label>
+                <button class="gallery-clear" type="button">Xoá hết</button>
+                <span class="gallery-meta">Chưa có media</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <div>
+                  <h3>AdaptiveLearning VNPOST</h3>
+                  <p class="subtitle">Chatbot RAG trên kho tri thức nội bộ và pipeline tự động tạo video/slide từ tài liệu</p>
+                </div>
+                <span class="date-badge">04/2026 — 11/2026</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Java 24</span><span class="tag">Spring WebFlux</span><span class="tag">PostgreSQL</span><span class="tag">Dify / Qwen</span><span class="tag">RAG</span><span class="tag">SSE</span><span class="tag">Hyperframes</span>
+              </div>
+              <ul class="points">
+                <li>Xây dựng <b>chatbot RAG</b> trên Dify và Qwen để hỏi đáp theo kho tri thức nội bộ VNPOST: tách từ khóa, lọc theo mã tài liệu và quyền truy cập kho kinh nghiệm, xếp hạng lại kết quả truy xuất và trả lời kèm trích dẫn nguồn.</li>
+                <li>Phát triển API chat bằng <b>Spring WebFlux</b>, chuyển tiếp câu trả lời theo thời gian thực qua SSE, quản lý lịch sử hội thoại theo người dùng và tiếp nhận tệp đính kèm; thiết kế luồng trích xuất văn bản và OCR cho tệp đính kèm phục vụ hỏi đáp, dịch và tóm tắt tài liệu.</li>
+                <li>Xây dựng backend điều phối quy trình từ upload tài liệu đến tạo video/slide; tích hợp Dify qua REST/SSE để chia đoạn, gọi workflow Qwen sinh storyboard và visual plan, sau đó phân tích và kiểm tra đầu ra trước khi kết xuất.</li>
+              </ul>
+              <div class="more-wrap">
+                <ul class="points">
+                  <li>Thiết kế <b>hàng đợi FIFO và worker trên Java virtual thread</b>; lưu job state, stage, checkpoint và lease trong PostgreSQL để tiếp tục xử lý sau gián đoạn và hạn chế nhiều worker nhận cùng một job.</li>
+                  <li>Bổ sung deadline, retry, watchdog và idempotency cho job dài hạn; cung cấp API theo dõi tiến độ, trạng thái từng stage và tải kết quả sau khi hoàn tất.</li>
+                  <li>Xây dựng luồng <b>TTS theo từng scene</b>, cache audio bằng content hash, dựng timeline 30fps và phụ đề; kết hợp template HTML/CSS/GSAP với nội dung và audio thành composition.</li>
+                  <li>Tích hợp <b>Hyperframes</b> để validate và render composition thành MP4; đóng gói slide HTML thành ZIP và quản lý artifact đầu ra theo vòng đời của job.</li>
+                </ul>
+              </div>
+              <button class="toggle-more" type="button" aria-expanded="false">
+                Xem thêm chi tiết
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-main">
+            <div class="media-gallery" data-gallery data-title="MobiFone Campaign">
+              <div class="gallery-stage">
+                <div class="gallery-empty">
+                  <span class="slot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
+                  <span class="slot-title">Media dự án MobiFone Campaign</span>
+                  <span class="slot-hint">Thêm ảnh dashboard chiến dịch, customer journey — hoặc video demo luồng gửi. Chọn nhiều file cùng lúc.</span>
+                  <span class="slot-types"><span>ẢNH</span><span>VIDEO MP4 / WEBM</span><span>NHIỀU FILE</span></span>
+                </div>
+                <div class="gallery-view">
+                  <img class="gallery-main-img" alt="Media dự án MobiFone Campaign Management" />
+                  <video class="gallery-main-video" controls playsinline preload="metadata" aria-label="Video dự án MobiFone Campaign"></video>
+                  <div class="gallery-topbar"><span class="gallery-counter">1 / 1</span><span class="gallery-type-badge">Ảnh</span></div>
+                  <button class="gallery-nav prev" type="button" aria-label="Media trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <button class="gallery-nav next" type="button" aria-label="Media tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+                  <div class="gallery-caption"></div>
+                </div>
+              </div>
+              <div class="gallery-thumbs" aria-label="Danh sách ảnh và video dự án MobiFone Campaign"></div>
+              <div class="gallery-footer">
+                <label class="gallery-add"><input type="file" accept="image/*,video/*" multiple aria-label="Thêm ảnh hoặc video dự án MobiFone Campaign" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Thêm ảnh / video</label>
+                <button class="gallery-clear" type="button">Xoá hết</button>
+                <span class="gallery-meta">Chưa có media</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <div>
+                  <h3>MobiFone Campaign Management — Nâng cấp phân hệ SMA</h3>
+                  <p class="subtitle">Nền tảng quản lý chiến dịch: phân khúc thuê bao, customer journey và điều phối gửi đa kênh</p>
+                </div>
+                <span class="date-badge">10/2026 — Hiện tại</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">Apache Kafka</span><span class="tag">REST API / JDBC</span>
+              </div>
+              <ul class="points">
+                <li>Tích hợp nền tảng Big Data để đồng bộ hồ sơ, phân khúc thuê bao từ <b>Cus360</b> và dữ liệu gợi ý gói cước; chuẩn hóa định danh thuê bao và tiếp nhận sự kiện nghiệp vụ để kích hoạt hành trình.</li>
+                <li>Tích hợp phân hệ SMS Marketing Automation (SMA) hiện hữu; ánh xạ tập thuê bao, nội dung và lịch gửi sang hệ thống mới. Chạy <b>đối chiếu quyết định gửi (shadow run)</b>, chuyển đổi theo đợt, kiểm soát gửi trùng và hỗ trợ quay lui về SMA.</li>
+                <li>Phát triển backend <b>phân khúc và Customer Journey</b>: lọc thuê bao theo điều kiện, chia nhóm thử nghiệm/đối chứng và thực thi các bước gửi, chờ, rẽ nhánh theo sự kiện hoặc phản hồi.</li>
+              </ul>
+              <div class="more-wrap">
+                <ul class="points">
+                  <li>Xây dựng API quản lý <b>vòng đời chiến dịch</b>, từ lập hồ sơ, thiết lập KPI đến phê duyệt nhiều cấp và lập lịch; kiểm soát phiên bản đã duyệt, phân quyền theo vai trò và đơn vị.</li>
+                  <li>Phát triển luồng <b>điều phối đa kênh</b>: kiểm tra danh sách từ chối nhận tin, giới hạn tần suất và mức ưu tiên trước khi gửi; tiếp nhận trạng thái chuyển phát qua webhook và chuyển sang kênh dự phòng theo kịch bản.</li>
+                  <li>Xây dựng luồng đo lường hiệu quả dựa trên lịch sử tiếp cận và giao dịch từ hệ thống BSS; tổng hợp tỷ lệ chuyển đổi, doanh thu, chi phí và ROI theo chiến dịch, kênh và phân khúc.</li>
+                </ul>
+              </div>
+              <button class="toggle-more" type="button" aria-expanded="false">
+                Xem thêm chi tiết
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-main">
+            <div class="media-gallery" data-gallery data-title="GPS Tracking Container">
+              <div class="gallery-stage">
+                <div class="gallery-empty">
+                  <span class="slot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
+                  <span class="slot-title">Media dự án GPS Tracking</span>
+                  <span class="slot-hint">Thêm ảnh thiết bị, bản đồ hành trình — hoặc video theo dõi container. Hỗ trợ nhiều ảnh + video.</span>
+                  <span class="slot-types"><span>ẢNH</span><span>VIDEO MP4 / WEBM</span><span>NHIỀU FILE</span></span>
+                </div>
+                <div class="gallery-view">
+                  <img class="gallery-main-img" alt="Media dự án GPS Tracking Container" />
+                  <video class="gallery-main-video" controls playsinline preload="metadata" aria-label="Video dự án GPS Tracking Container"></video>
+                  <div class="gallery-topbar"><span class="gallery-counter">1 / 1</span><span class="gallery-type-badge">Ảnh</span></div>
+                  <button class="gallery-nav prev" type="button" aria-label="Media trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <button class="gallery-nav next" type="button" aria-label="Media tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+                  <div class="gallery-caption"></div>
+                </div>
+              </div>
+              <div class="gallery-thumbs" aria-label="Danh sách ảnh và video dự án GPS Tracking"></div>
+              <div class="gallery-footer">
+                <label class="gallery-add"><input type="file" accept="image/*,video/*" multiple aria-label="Thêm ảnh hoặc video dự án GPS Tracking Container" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Thêm ảnh / video</label>
+                <button class="gallery-clear" type="button">Xoá hết</button>
+                <span class="gallery-meta">Chưa có media</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <div>
+                  <h3>GPS Tracking Container — Theo dõi thiết bị</h3>
+                  <p class="subtitle">Dự án bổ sung tại Itelecom: firmware thiết bị GPS và backend quản lý hành trình container đường sắt</p>
+                </div>
+                <span class="date-badge">03/2026 — 04/2026</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Java Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">C++</span><span class="tag">Firmware</span>
+              </div>
+              <ul class="points">
+                <li>Phát triển <b>firmware</b> thu thập dữ liệu GPS, quản lý phiên bản, tối ưu năng lượng cho thiết bị cần hoạt động liên tục trong thời gian dài (~3 tháng).</li>
+                <li>Phát triển backend/dashboard quản lý thiết bị, tiếp nhận vị trí, tra cứu lịch sử di chuyển của container đường sắt.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="hoc-van">
+        <div class="sec-head"><span class="no">05</span><h2>Học vấn</h2><span class="rule"></span></div>
+        <div class="timeline">
+          <article class="t-item">
+            <div class="t-date">9/2022 — 3/2026</div>
+            <div class="t-body">
+              <h3>Cử nhân Kỹ thuật máy tính</h3>
+              <p class="org">Đại học Bách khoa Hà Nội (HUST)</p>
+              <span class="edu-note">CPA: 3.72 / 4.0</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="contact-card" id="lien-he">
+        <div>
+          <h2>Cùng trao đổi về cơ hội Backend?</h2>
+          <p>Tôi đang làm Backend Developer tại Itelecom (Hà Nội) và sẵn sàng trao đổi về các hệ thống Java/Spring Boot, IoT, pipeline dữ liệu và tích hợp AI. Cứ gửi email hoặc gọi trực tiếp — tôi phản hồi sớm nhất có thể.</p>
+        </div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <div class="ci-text">
+              <div class="ci-label">Email</div>
+              <a class="ci-value" href="mailto:thai.hx04@gmail.com">thai.hx04@gmail.com</a>
+            </div>
+            <button class="copy-btn" type="button" data-copy="thai.hx04@gmail.com" data-copy-label="email" aria-label="Sao chép email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Chép
+            </button>
+          </div>
+          <div class="contact-item">
+            <div class="ci-text">
+              <div class="ci-label">Điện thoại</div>
+              <a class="ci-value" href="tel:+84399549318">+84 399 549 318</a>
+            </div>
+            <button class="copy-btn" type="button" data-copy="+84399549318" data-copy-label="số điện thoại" aria-label="Sao chép số điện thoại">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Chép
+            </button>
+          </div>
+          <div class="contact-item">
+            <div class="ci-text">
+              <div class="ci-label">Địa điểm</div>
+              <div class="ci-value">Hà Nội, Việt Nam</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p style="margin:0 0 4px;">Hồ Xuân Thái — Java Backend Developer</p>
+        <p class="fmono" style="margin:0;">Java 21 · Spring Boot · PostgreSQL · Kafka · MQTT</p>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        var toast = document.getElementById('toast');
+        var toastTimer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+        }
+
+        // Copy email / phone
+        document.querySelectorAll('[data-copy]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var value = btn.getAttribute('data-copy');
+            var label = btn.getAttribute('data-copy-label') || 'nội dung';
+            function done() { showToast('Đã sao chép ' + label + ': ' + value); }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(value).then(done).catch(function () { fallback(); });
+            } else { fallback(); }
+            function fallback() {
+              var ta = document.createElement('textarea');
+              ta.value = value;
+              ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); done(); } catch (e) { showToast(value); }
+              document.body.removeChild(ta);
+            }
+          });
+        });
+
+        // Expand / collapse extra project details
+        document.querySelectorAll('.toggle-more').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var wrap = btn.parentElement.querySelector('.more-wrap');
+            if (!wrap) return;
+            var open = wrap.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.firstChild.textContent = open ? 'Thu gọn ' : 'Xem thêm chi tiết ';
+          });
+        });
+
+        // Project media galleries: 1 hoặc nhiều ảnh + video (xem trước trong phiên này)
+        document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
+          var title = gallery.getAttribute('data-title') || 'Dự án';
+          var input = gallery.querySelector('input[type="file"]');
+          var mainImg = gallery.querySelector('.gallery-main-img');
+          var mainVideo = gallery.querySelector('.gallery-main-video');
+          var counter = gallery.querySelector('.gallery-counter');
+          var badge = gallery.querySelector('.gallery-type-badge');
+          var caption = gallery.querySelector('.gallery-caption');
+          var thumbsWrap = gallery.querySelector('.gallery-thumbs');
+          var meta = gallery.querySelector('.gallery-meta');
+          var clearBtn = gallery.querySelector('.gallery-clear');
+          var prevBtn = gallery.querySelector('.gallery-nav.prev');
+          var nextBtn = gallery.querySelector('.gallery-nav.next');
+          var stage = gallery.querySelector('.gallery-stage');
+          var items = []; // {url, kind: 'image'|'video', name}
+          var idx = 0;
+
+          function isVideoFile(f) { return f.type && f.type.indexOf('video/') === 0; }
+          function isImageFile(f) { return f.type && f.type.indexOf('image/') === 0; }
+
+          function render() {
+            var has = items.length > 0;
+            gallery.classList.toggle('has-media', has);
+            gallery.classList.toggle('has-multiple', items.length > 1);
+            if (!has) {
+              mainImg.removeAttribute('src'); mainImg.classList.remove('active');
+              mainVideo.removeAttribute('src'); mainVideo.classList.remove('active');
+              try { mainVideo.pause(); } catch (e) {}
+              if (counter) counter.textContent = '0 / 0';
+              if (caption) caption.textContent = '';
+              if (meta) meta.textContent = 'Chưa có media';
+              thumbsWrap.innerHTML = '';
+              return;
+            }
+            if (idx < 0) idx = 0;
+            if (idx >= items.length) idx = items.length - 1;
+            var cur = items[idx];
+            // main view
+            if (cur.kind === 'video') {
+              mainImg.classList.remove('active'); mainImg.removeAttribute('src');
+              if (mainVideo.getAttribute('src') !== cur.url) mainVideo.src = cur.url;
+              mainVideo.classList.add('active');
+              if (badge) badge.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> Video';
+            } else {
+              try { mainVideo.pause(); } catch (e) {}
+              mainVideo.classList.remove('active'); mainVideo.removeAttribute('src');
+              mainImg.src = cur.url; mainImg.alt = 'Media ' + title + ' — ' + cur.name;
+              mainImg.classList.add('active');
+              if (badge) badge.textContent = 'Ảnh';
+            }
+            if (counter) counter.textContent = (idx + 1) + ' / ' + items.length;
+            if (caption) caption.textContent = cur.name;
+            if (meta) {
+              var nImg = items.filter(function (i) { return i.kind === 'image'; }).length;
+              var nVid = items.length - nImg;
+              var parts = [];
+              if (nImg) parts.push(nImg + ' ảnh');
+              if (nVid) parts.push(nVid + ' video');
+              meta.textContent = parts.join(' · ') || (items.length + ' media');
+            }
+            // thumbs
+            thumbsWrap.innerHTML = '';
+            items.forEach(function (it, i) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'thumb' + (i === idx ? ' is-active' : '');
+              b.setAttribute('aria-label', 'Xem ' + (it.kind === 'video' ? 'video' : 'ảnh') + ' ' + (i + 1) + ': ' + it.name);
+              if (it.kind === 'video') {
+                var v = document.createElement('video');
+                v.src = it.url; v.muted = true; v.playsInline = true; v.preload = 'metadata';
+                b.appendChild(v);
+                var play = document.createElement('span');
+                play.className = 'thumb-play';
+                play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+                b.appendChild(play);
+              } else {
+                var im = document.createElement('img');
+                im.src = it.url; im.alt = ''; im.loading = 'lazy';
+                b.appendChild(im);
+              }
+              var rm = document.createElement('span');
+              rm.className = 'thumb-remove'; rm.textContent = '×'; rm.title = 'Xoá media này';
+              rm.setAttribute('role', 'button'); rm.setAttribute('aria-label', 'Xoá media này');
+              rm.addEventListener('click', function (ev) {
+                ev.stopPropagation();
+                var removed = items.splice(i, 1)[0];
+                try { URL.revokeObjectURL(removed.url); } catch (e) {}
+                if (idx >= items.length) idx = Math.max(0, items.length - 1);
+                render();
+                showToast('Đã xoá 1 media khỏi ' + title);
+              });
+              b.appendChild(rm);
+              b.addEventListener('click', function () { idx = i; render(); });
+              thumbsWrap.appendChild(b);
+            });
+          }
+
+          function addFiles(fileList) {
+            if (!fileList || !fileList.length) return;
+            var added = 0;
+            Array.prototype.forEach.call(fileList, function (f) {
+              if (!isImageFile(f) && !isVideoFile(f)) return;
+              var url = URL.createObjectURL(f);
+              items.push({ url: url, kind: isVideoFile(f) ? 'video' : 'image', name: f.name || (isVideoFile(f) ? 'Video' : 'Ảnh') });
+              added++;
+            });
+            if (added) {
+              if (items.length === added) idx = 0; else idx = items.length - added;
+              // if only one batch and it was first, stay at 0; otherwise jump to first newly added for feedback
+              if (items.length - added === 0) idx = 0;
+              render();
+              showToast('Đã thêm ' + added + ' media cho ' + title + ' (' + items.length + ' media)');
+            } else {
+              showToast('Chỉ hỗ trợ file ảnh hoặc video');
+            }
+          }
+
+          if (input) {
+            input.addEventListener('change', function () {
+              addFiles(input.files);
+              input.value = '';
+            });
+          }
+          if (prevBtn) prevBtn.addEventListener('click', function () {
+            if (!items.length) return;
+            idx = (idx - 1 + items.length) % items.length; render();
+          });
+          if (nextBtn) nextBtn.addEventListener('click', function () {
+            if (!items.length) return;
+            idx = (idx + 1) % items.length; render();
+          });
+          if (clearBtn) clearBtn.addEventListener('click', function () {
+            items.forEach(function (it) { try { URL.revokeObjectURL(it.url); } catch (e) {} });
+            items = []; idx = 0; render();
+            showToast('Đã xoá hết media của ' + title);
+          });
+          // Drag & drop lên khung media
+          if (stage) {
+            ['dragenter', 'dragover'].forEach(function (evName) {
+              stage.addEventListener(evName, function (e) { e.preventDefault(); stage.style.outline = '2px dashed var(--accent)'; stage.style.outlineOffset = '-6px'; });
+            });
+            ['dragleave', 'drop'].forEach(function (evName) {
+              stage.addEventListener(evName, function (e) { e.preventDefault(); stage.style.outline = ''; });
+            });
+            stage.addEventListener('drop', function (e) {
+              if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+            });
+            // Vuốt trái/phải trên mobile để chuyển media
+            var touchX = null;
+            stage.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+            stage.addEventListener('touchend', function (e) {
+              if (touchX === null || items.length < 2) return;
+              var dx = e.changedTouches[0].clientX - touchX;
+              if (Math.abs(dx) > 48) { idx = dx < 0 ? (idx + 1) % items.length : (idx - 1 + items.length) % items.length; render(); }
+              touchX = null;
+            }, { passive: true });
+          }
+          render();
+        });
+      })();
+    </script>
+  </body>
+</html>

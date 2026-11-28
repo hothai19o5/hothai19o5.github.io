@@ -373,6 +373,22 @@
         .about-card { padding: 20px; }
         section { padding-top: 34px; }
       }
+    
+      /* Lightbox: bam anh de phong to xem chi tiet */
+      .lightbox{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center}
+      .lightbox[hidden]{display:none}
+      .lb-stage{width:100%;height:100%;overflow:hidden;cursor:grab;touch-action:none}
+      .lb-stage:active{cursor:grabbing}
+      #lb-img{max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none;display:block}
+      .lb-close,.lb-prev,.lb-next{position:absolute;z-index:2;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:28px;line-height:1;cursor:pointer}
+      .lb-close{top:16px;right:16px}
+      .lb-prev{left:16px;top:50%;transform:translateY(-50%)}
+      .lb-next{right:16px;top:50%;transform:translateY(-50%)}
+      .lb-zoom{position:absolute;top:16px;left:16px;z-index:2;display:flex;gap:8px}
+      .lb-zoom button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+      .lb-counter{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:999px}
+      .lb-caption{position:absolute;bottom:16px;left:16px;right:16px;text-align:center;color:#fff;pointer-events:none;opacity:0}
+      .gallery-main-img{cursor:zoom-in}
     </style>
   </head>
   <body>
@@ -396,7 +412,7 @@
             <p class="role-line">// xin chào, tôi là</p>
             <h1>Hồ Xuân Thái</h1>
             <p class="jobtitle">Java <b>Backend Developer</b> — Spring Boot</p>
-            <p class="lead">Hơn một năm kinh nghiệm xây dựng backend hoàn chỉnh cho hệ thống IoT công nghiệp và nền tảng nội dung tích hợp AI: thiết kế RESTful API, xử lý bất đồng bộ và các luồng nghiệp vụ đòi hỏi độ tin cậy cao.</p>
+            <p class="lead">Hơn 1.5 năm kinh nghiệm xây dựng backend hoàn chỉnh cho hệ thống IoT công nghiệp và nền tảng nội dung tích hợp AI: thiết kế RESTful API, xử lý bất đồng bộ và các luồng nghiệp vụ đòi hỏi độ tin cậy cao.</p>
             <div class="hero-actions">
               <a class="btn primary" href="mailto:thai.hx04@gmail.com">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
@@ -442,10 +458,10 @@
           </div>
         </div>
         <div class="stats">
-          <div class="stat"><div class="num">1<em>+</em> năm</div><div class="lbl">Kinh nghiệm Backend Java tại Itelecom</div></div>
+          <div class="stat"><div class="num">1.5<em>+</em> năm</div><div class="lbl">Kinh nghiệm Backend Java tại Itelecom</div></div>
           <div class="stat"><div class="num">5 dự án</div><div class="lbl">IoT công nghiệp, AI/RAG, viễn thông, VoIP, GPS tracking</div></div>
           <div class="stat"><div class="num">3.72<em>/4.0</em></div><div class="lbl">CPA Kỹ thuật máy tính — ĐH Bách khoa Hà Nội</div></div>
-          <div class="stat"><div class="num">Java <em>21·24</em></div><div class="lbl">Spring Boot, WebFlux, virtual thread</div></div>
+          <div class="stat"><div class="num">Java <em>21·25</em></div><div class="lbl">Spring Boot, WebFlux, virtual thread</div></div>
         </div>
       </div>
     </header>
@@ -454,7 +470,7 @@
       <section id="gioi-thieu">
         <div class="sec-head"><span class="no">01</span><h2>Giới thiệu</h2><span class="rule"></span></div>
         <div class="about-card">
-          <p>Java Backend Developer với hơn một năm kinh nghiệm <strong>phân tích yêu cầu, thiết kế và phát triển ứng dụng bằng Java 21/Spring Boot</strong>. Có kinh nghiệm xây dựng backend hoàn chỉnh theo hướng module hóa, thiết kế RESTful API/JSON, làm việc với MySQL/PostgreSQL và triển khai các luồng xử lý bất đồng bộ, tin cậy.</p>
+          <p>Java Backend Developer với hơn 1.5 năm kinh nghiệm <strong>phân tích yêu cầu, thiết kế và phát triển ứng dụng bằng Java 21/Spring Boot</strong>. Có kinh nghiệm xây dựng backend hoàn chỉnh theo hướng module hóa, thiết kế RESTful API/JSON, làm việc với MySQL/PostgreSQL và triển khai các luồng xử lý bất đồng bộ, tin cậy.</p>
           <p>Chủ động lập kế hoạch, cập nhật tiến độ, review, kiểm thử, phát hành và phối hợp với frontend, QA, DevOps để xử lý vấn đề. Có khả năng đọc hiểu tài liệu tiếng Anh, nghiên cứu công nghệ mới và đề xuất giải pháp kỹ thuật phù hợp với sản phẩm.</p>
         </div>
       </section>
@@ -928,6 +944,91 @@
           }
           render();
         });
+      })();
+    </script>
+
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+      <button class="lb-close" aria-label="Đóng">×</button>
+      <button class="lb-prev" aria-label="Ảnh trước">‹</button>
+      <button class="lb-next" aria-label="Ảnh sau">›</button>
+      <div class="lb-zoom">
+        <button id="lb-zoom-out" aria-label="Thu nhỏ">−</button>
+        <button id="lb-zoom-in" aria-label="Phóng to">+</button>
+        <button id="lb-zoom-reset">1:1</button>
+      </div>
+      <div class="lb-stage" id="lb-stage"><img id="lb-img" src="" alt=""></div>
+      <div id="lb-counter" class="lb-counter"></div>
+    </div>
+
+    <script>
+      // Lightbox phong to anh: bam anh chinh cua tung du an de mo, chi ap dung cho anh (khong ap dung cho video)
+      (function () {
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lb-img');
+        var lbCounter = document.getElementById('lb-counter');
+        var stage = document.getElementById('lb-stage');
+        var items = [], index = 0, scale = 1, tx = 0, ty = 0;
+        function applyTransform() { lbImg.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + scale + ')'; }
+        function show(i) {
+          if (!items.length) return;
+          index = (i + items.length) % items.length;
+          lbImg.src = items[index].url;
+          lbImg.alt = items[index].name || '';
+          lbCounter.textContent = (index + 1) + ' / ' + items.length + (items[index].name ? ' — ' + items[index].name : '');
+          scale = 1; tx = 0; ty = 0; applyTransform();
+        }
+        function openLb(list, i) {
+          items = list; show(i);
+          lb.hidden = false; document.body.style.overflow = 'hidden';
+        }
+        function closeLb() { lb.hidden = true; document.body.style.overflow = ''; }
+        document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
+          var mainImg = gallery.querySelector('.gallery-main-img');
+          if (!mainImg) return;
+          mainImg.addEventListener('click', function () {
+            var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('.thumb'));
+            var all = thumbs.map(function (b) {
+              return { url: b.getAttribute('data-src'), kind: b.getAttribute('data-kind') || 'image', name: b.getAttribute('data-name') || '' };
+            });
+            var images = all.filter(function (it) { return it.kind !== 'video'; });
+            if (!images.length) return;
+            var counter = gallery.querySelector('.gallery-counter');
+            var cur = 0;
+            if (counter) { var m = counter.textContent.match(/(\d+)\s*\//); if (m) cur = parseInt(m[1], 10) - 1; }
+            // Map vi tri hien tai trong danh sach day du sang danh sach chi co anh
+            var fullIdx = Math.max(0, Math.min(cur, all.length - 1));
+            var imgIdx = 0;
+            var seen = -1;
+            for (var k = 0; k <= fullIdx; k++) { if (all[k].kind !== 'video') { seen++; } }
+            imgIdx = Math.max(0, seen);
+            openLb(images, imgIdx);
+          });
+        });
+        document.querySelector('.lb-close').addEventListener('click', closeLb);
+        document.querySelector('.lb-prev').addEventListener('click', function () { show(index - 1); });
+        document.querySelector('.lb-next').addEventListener('click', function () { show(index + 1); });
+        document.getElementById('lb-zoom-in').addEventListener('click', function () { scale = Math.min(scale * 1.5, 5); applyTransform(); });
+        document.getElementById('lb-zoom-out').addEventListener('click', function () { scale = Math.max(scale / 1.5, 1); if (scale === 1) { tx = 0; ty = 0; } applyTransform(); });
+        document.getElementById('lb-zoom-reset').addEventListener('click', function () { scale = 1; tx = 0; ty = 0; applyTransform(); });
+        lbImg.addEventListener('wheel', function (e) {
+          e.preventDefault();
+          scale = Math.min(Math.max(scale * (e.deltaY < 0 ? 1.2 : 1 / 1.2), 1), 5);
+          if (scale === 1) { tx = 0; ty = 0; }
+          applyTransform();
+        }, { passive: false });
+        lbImg.addEventListener('dblclick', function () { scale = scale === 1 ? 2 : 1; tx = 0; ty = 0; applyTransform(); });
+        var dragging = false, sx = 0, sy = 0;
+        lbImg.addEventListener('pointerdown', function (e) { dragging = true; sx = e.clientX - tx; sy = e.clientY - ty; try { lbImg.setPointerCapture(e.pointerId); } catch (err) {} });
+        lbImg.addEventListener('pointermove', function (e) { if (!dragging || scale === 1) return; tx = e.clientX - sx; ty = e.clientY - sy; applyTransform(); });
+        lbImg.addEventListener('pointerup', function () { dragging = false; });
+        lbImg.addEventListener('pointercancel', function () { dragging = false; });
+        document.addEventListener('keydown', function (e) {
+          if (lb.hidden) return;
+          if (e.key === 'Escape') closeLb();
+          if (e.key === 'ArrowLeft') show(index - 1);
+          if (e.key === 'ArrowRight') show(index + 1);
+        });
+        lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage) closeLb(); });
       })();
     </script>
   </body>

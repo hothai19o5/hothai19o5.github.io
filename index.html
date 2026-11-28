@@ -221,13 +221,68 @@
       .toggle-more svg { width: 15px; height: 15px; transition: transform .2s; }
       .toggle-more[aria-expanded="true"] svg { transform: rotate(180deg); }
 
-      /* Media gallery — 1 hoặc nhiều ảnh + video cho mỗi dự án */
+      /* Media gallery cố định — ảnh chụp & video thật của từng dự án */
       .media-gallery {
         display: flex; flex-direction: column; min-height: 100%;
         background: var(--surface-2); border-right: 1px solid var(--line);
       }
       .gallery-stage {
         position: relative; flex: 1; min-height: 248px; overflow: hidden;
+        background: #0b100c;
+      }
+      .gallery-view { position: absolute; inset: 0; background: #0b100c; }
+      .gallery-view img, .gallery-view video {
+        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b100c; display: none;
+      }
+      .gallery-view img.active, .gallery-view video.active { display: block; }
+      .gallery-nav {
+        position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+        width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
+        background: rgba(10,16,12,.62); color: #fff; display: none; align-items: center; justify-content: center;
+        backdrop-filter: blur(4px);
+      }
+      .gallery-nav:hover { background: rgba(10,16,12,.85); }
+      .gallery-nav svg { width: 18px; height: 18px; }
+      .gallery-nav.prev { left: 10px; } .gallery-nav.next { right: 10px; }
+      .media-gallery.has-multiple .gallery-nav { display: inline-flex; }
+      .gallery-topbar {
+        position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+        display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 18px;
+        background: linear-gradient(rgba(8,12,9,.68), transparent); color: #fff;
+      }
+      .gallery-counter {
+        font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600;
+        background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 4px 10px;
+      }
+      .gallery-type-badge {
+        font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+        background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 4px 9px;
+        display: inline-flex; align-items: center; gap: 5px;
+      }
+      .gallery-type-badge svg { width: 12px; height: 12px; }
+      .gallery-caption {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 18px 12px 10px;
+        background: linear-gradient(transparent, rgba(8,12,9,.72)); color: #fff; font-size: 12.5px; font-weight: 500;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+      }
+      /* Thumbnails */
+      .gallery-thumbs {
+        display: flex; gap: 8px; padding: 10px; overflow-x: auto; scrollbar-width: thin;
+        background: var(--surface); border-top: 1px solid var(--line);
+      }
+      .thumb {
+        position: relative; flex: 0 0 68px; width: 68px; height: 48px; border-radius: 8px; overflow: hidden;
+        border: 2px solid transparent; background: #111; cursor: pointer; padding: 0;
+      }
+      .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+      .thumb.is-active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+      .thumb .thumb-play {
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+        background: rgba(0,0,0,.32); color: #fff; pointer-events: none;
+      }
+      .thumb .thumb-play svg { width: 18px; height: 18px; }
+      /* Gallery trống — placeholder khi dự án chưa có ảnh/video */
+      .gallery-stage.is-empty {
         background:
           repeating-linear-gradient(45deg, transparent 0 14px, color-mix(in srgb, var(--accent) 4%, transparent) 14px 15px),
           var(--surface-2);
@@ -248,92 +303,16 @@
         font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .02em;
         background: var(--surface); border: 1px solid var(--line); color: var(--ink-2); border-radius: 999px; padding: 3px 9px;
       }
-      .gallery-view { position: absolute; inset: 0; display: none; background: #0b100c; }
-      .media-gallery.has-media .gallery-view { display: block; }
-      .media-gallery.has-media .gallery-empty { display: none; }
-      .gallery-view img, .gallery-view video {
-        position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #0b100c; display: none;
-      }
-      .gallery-view img.active, .gallery-view video.active { display: block; }
-      .gallery-view video { object-fit: contain; }
-      .gallery-nav {
-        position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
-        width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25);
-        background: rgba(10,16,12,.62); color: #fff; display: none; align-items: center; justify-content: center;
-        backdrop-filter: blur(4px);
-      }
-      .gallery-nav:hover { background: rgba(10,16,12,.85); }
-      .gallery-nav svg { width: 18px; height: 18px; }
-      .gallery-nav.prev { left: 10px; } .gallery-nav.next { right: 10px; }
-      .media-gallery.has-multiple .gallery-nav { display: inline-flex; }
-      .gallery-topbar {
-        position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: none;
-        align-items: center; justify-content: space-between; padding: 10px 10px 18px;
-        background: linear-gradient(rgba(8,12,9,.68), transparent); color: #fff;
-      }
-      .media-gallery.has-media .gallery-topbar { display: flex; }
-      .gallery-counter {
-        font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600;
-        background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 4px 10px;
-      }
-      .gallery-type-badge {
-        font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-        background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 4px 9px;
-        display: inline-flex; align-items: center; gap: 5px;
-      }
-      .gallery-type-badge svg { width: 12px; height: 12px; }
-      .gallery-caption {
-        position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 18px 12px 10px;
-        background: linear-gradient(transparent, rgba(8,12,9,.72)); color: #fff; font-size: 12.5px; font-weight: 500;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
-      }
-      /* Thumbnails */
-      .gallery-thumbs {
-        display: none; gap: 8px; padding: 10px; overflow-x: auto; scrollbar-width: thin;
-        background: var(--surface); border-top: 1px solid var(--line);
-      }
-      .media-gallery.has-media .gallery-thumbs { display: flex; }
-      .thumb {
-        position: relative; flex: 0 0 68px; width: 68px; height: 48px; border-radius: 8px; overflow: hidden;
-        border: 2px solid transparent; background: #111; cursor: pointer; padding: 0;
-      }
-      .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-      .thumb.is-active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-      .thumb .thumb-play {
-        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-        background: rgba(0,0,0,.32); color: #fff;
-      }
-      .thumb .thumb-play svg { width: 18px; height: 18px; }
-      .thumb .thumb-remove {
-        position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%;
-        background: rgba(0,0,0,.72); color: #fff; border: none; font-size: 13px; line-height: 1;
-        display: flex; align-items: center; justify-content: center; opacity: 0;
-      }
-      .thumb:hover .thumb-remove { opacity: 1; }
-      /* Footer actions */
+      /* Tiểu mục trong phần dự án */
+      .subsec-head { display: flex; align-items: baseline; gap: 14px; margin: 34px 0 20px; }
+      .subsec-head h3 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.01em; }
+      .subsec-head .rule { flex: 1; height: 1px; background: var(--line); transform: translateY(-4px); }
+      /* Footer */
       .gallery-footer {
         display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-        padding: 10px; background: var(--surface); border-top: 1px solid var(--line);
+        padding: 9px 12px; background: var(--surface); border-top: 1px solid var(--line);
       }
-      .gallery-add {
-        position: relative; display: inline-flex; align-items: center; gap: 7px;
-        font-size: 13.5px; font-weight: 600; color: var(--accent);
-        border: 1px solid var(--accent); border-radius: 8px; padding: 7px 13px; background: var(--surface);
-        min-height: 38px; cursor: pointer;
-      }
-      .gallery-add:hover { background: var(--accent-soft); }
-      .gallery-add svg { width: 15px; height: 15px; }
-      .gallery-add input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
-      .gallery-clear {
-        font-size: 13px; font-weight: 600; color: var(--ink-2); background: none; border: 1px solid var(--line);
-        border-radius: 8px; padding: 7px 11px; min-height: 38px; display: none;
-      }
-      .media-gallery.has-media .gallery-clear { display: inline-flex; align-items: center; }
-      .gallery-clear:hover { border-color: #c0392b; color: #c0392b; }
-      .gallery-meta { font-size: 12.5px; color: var(--ink-3); margin-left: auto; white-space: nowrap; }
-      .gallery-dots { display: none; justify-content: center; gap: 6px; padding: 8px 0 2px; }
-      .gallery-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); display: block; }
-      .gallery-dots i.on { background: var(--accent); }
+      .gallery-meta { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; }
 
       /* Contact / footer */
       .contact-card {
@@ -464,7 +443,7 @@
         </div>
         <div class="stats">
           <div class="stat"><div class="num">1<em>+</em> năm</div><div class="lbl">Kinh nghiệm Backend Java tại Itelecom</div></div>
-          <div class="stat"><div class="num">4 dự án</div><div class="lbl">IoT công nghiệp, AI/RAG, viễn thông, GPS tracking</div></div>
+          <div class="stat"><div class="num">5 dự án</div><div class="lbl">IoT công nghiệp, AI/RAG, viễn thông, VoIP, GPS tracking</div></div>
           <div class="stat"><div class="num">3.72<em>/4.0</em></div><div class="lbl">CPA Kỹ thuật máy tính — ĐH Bách khoa Hà Nội</div></div>
           <div class="stat"><div class="num">Java <em>21·24</em></div><div class="lbl">Spring Boot, WebFlux, virtual thread</div></div>
         </div>
@@ -543,32 +522,28 @@
 
       <section id="du-an">
         <div class="sec-head"><span class="no">04</span><h2>Dự án tiêu biểu</h2><span class="rule"></span></div>
-        <p style="margin:-8px 0 20px;color:var(--ink-3);font-size:14.5px;max-width:68ch;">Mỗi dự án có gallery riêng: hiển thị <strong style="color:var(--ink-2)">1 hoặc nhiều ảnh</strong>, và <strong style="color:var(--ink-2)">cả video</strong> (MP4/WebM). Bấm <em>Thêm ảnh / video</em>, chọn nhiều file cùng lúc hoặc kéo-thả vào khung — dùng nút ‹ ›, thumbnail hoặc vuốt để chuyển media.</p>
+        <p style="margin:-8px 0 20px;color:var(--ink-3);font-size:14.5px;max-width:68ch;">Ảnh chụp màn hình và video thực tế của từng hệ thống. Dùng nút ‹ ›, thumbnail bên dưới hoặc vuốt trên điện thoại để xem hết gallery của mỗi dự án.</p>
 
         <article class="project">
           <div class="project-main">
-            <div class="media-gallery" data-gallery data-title="BPIS">
+            <div class="media-gallery has-media has-multiple" data-gallery data-title="BPIS">
               <div class="gallery-stage">
-                <div class="gallery-empty">
-                  <span class="slot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
-                  <span class="slot-title">Media dự án BPIS</span>
-                  <span class="slot-hint">Thêm 1 hoặc nhiều ảnh giao diện, kiến trúc hệ thống — hoặc video demo. Chọn nhiều file cùng lúc được.</span>
-                  <span class="slot-types"><span>ẢNH</span><span>VIDEO MP4 / WEBM</span><span>NHIỀU FILE</span></span>
-                </div>
                 <div class="gallery-view">
-                  <img class="gallery-main-img" alt="Media dự án BPIS — Nền tảng quản lý vận hành nhà máy điện" />
+                  <img class="gallery-main-img active" src="assets/bpis/bpis-1.png" alt="BPIS — Màn hình giám sát tổng quan nhà máy điện" />
                   <video class="gallery-main-video" controls playsinline preload="metadata" aria-label="Video dự án BPIS"></video>
-                  <div class="gallery-topbar"><span class="gallery-counter">1 / 1</span><span class="gallery-type-badge">Ảnh</span></div>
-                  <button class="gallery-nav prev" type="button" aria-label="Media trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-                  <button class="gallery-nav next" type="button" aria-label="Media tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-                  <div class="gallery-caption"></div>
+                  <div class="gallery-topbar"><span class="gallery-counter">1 / 3</span><span class="gallery-type-badge">Ảnh</span></div>
+                  <button class="gallery-nav prev" type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <button class="gallery-nav next" type="button" aria-label="Ảnh tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+                  <div class="gallery-caption">Giám sát tổng quan nhà máy</div>
                 </div>
               </div>
-              <div class="gallery-thumbs" aria-label="Danh sách ảnh và video dự án BPIS"></div>
+              <div class="gallery-thumbs" aria-label="Danh sách ảnh dự án BPIS">
+                <button class="thumb is-active" type="button" data-kind="image" data-src="assets/bpis/bpis-1.png" data-name="Giám sát tổng quan nhà máy" aria-label="Xem ảnh 1: Giám sát tổng quan nhà máy"><img src="assets/bpis/bpis-1.png" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-kind="image" data-src="assets/bpis/bpis-2.png" data-name="Dự báo năng lượng mặt trời — nhà máy Nhị Hà" aria-label="Xem ảnh 2: Dự báo năng lượng mặt trời — nhà máy Nhị Hà"><img src="assets/bpis/bpis-2.png" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-kind="image" data-src="assets/bpis/bpis-3.png" data-name="Hệ thống điện — biểu đồ phụ tải và nguồn điện" aria-label="Xem ảnh 3: Hệ thống điện — biểu đồ phụ tải và nguồn điện"><img src="assets/bpis/bpis-3.png" alt="" loading="lazy" /></button>
+              </div>
               <div class="gallery-footer">
-                <label class="gallery-add"><input type="file" accept="image/*,video/*" multiple aria-label="Thêm ảnh hoặc video dự án BPIS" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Thêm ảnh / video</label>
-                <button class="gallery-clear" type="button">Xoá hết</button>
-                <span class="gallery-meta">Chưa có media</span>
+                <span class="gallery-meta">3 ảnh chụp hệ thống</span>
               </div>
             </div>
             <div class="project-body">
@@ -603,28 +578,23 @@
 
         <article class="project">
           <div class="project-main">
-            <div class="media-gallery" data-gallery data-title="AdaptiveLearning VNPOST">
+            <div class="media-gallery has-media has-multiple" data-gallery data-title="AdaptiveLearning VNPOST">
               <div class="gallery-stage">
-                <div class="gallery-empty">
-                  <span class="slot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
-                  <span class="slot-title">Media dự án AdaptiveLearning</span>
-                  <span class="slot-hint">Thêm ảnh chatbot, pipeline tạo video/slide — hoặc video MP4 kết quả render. Có thể thêm nhiều file.</span>
-                  <span class="slot-types"><span>ẢNH</span><span>VIDEO MP4 / WEBM</span><span>NHIỀU FILE</span></span>
-                </div>
                 <div class="gallery-view">
-                  <img class="gallery-main-img" alt="Media dự án AdaptiveLearning VNPOST" />
-                  <video class="gallery-main-video" controls playsinline preload="metadata" aria-label="Video dự án AdaptiveLearning VNPOST"></video>
-                  <div class="gallery-topbar"><span class="gallery-counter">1 / 1</span><span class="gallery-type-badge">Ảnh</span></div>
+                  <img class="gallery-main-img active" src="assets/vnpost/vnpost-1.png" alt="AdaptiveLearning VNPOST — Workflow Dify ADL_RAG_CHATBOT" />
+                  <video class="gallery-main-video" controls playsinline preload="metadata" aria-label="Video slide VNPOST về kiểm soát hàng nguy hiểm"></video>
+                  <div class="gallery-topbar"><span class="gallery-counter">1 / 2</span><span class="gallery-type-badge">Ảnh</span></div>
                   <button class="gallery-nav prev" type="button" aria-label="Media trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
                   <button class="gallery-nav next" type="button" aria-label="Media tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-                  <div class="gallery-caption"></div>
+                  <div class="gallery-caption">Workflow Dify ADL_RAG_CHATBOT</div>
                 </div>
               </div>
-              <div class="gallery-thumbs" aria-label="Danh sách ảnh và video dự án AdaptiveLearning"></div>
+              <div class="gallery-thumbs" aria-label="Danh sách ảnh và video dự án AdaptiveLearning VNPOST">
+                <button class="thumb is-active" type="button" data-kind="image" data-src="assets/vnpost/vnpost-1.png" data-name="Workflow Dify ADL_RAG_CHATBOT" aria-label="Xem ảnh: Workflow Dify ADL_RAG_CHATBOT"><img src="assets/vnpost/vnpost-1.png" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-kind="video" data-src="assets/vnpost/vnpost-1.mp4" data-name="Video slide VNPOST — kiểm soát hàng nguy hiểm" aria-label="Xem video: Video slide VNPOST — kiểm soát hàng nguy hiểm"><video src="assets/vnpost/vnpost-1.mp4" muted playsinline preload="metadata"></video><span class="thumb-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+              </div>
               <div class="gallery-footer">
-                <label class="gallery-add"><input type="file" accept="image/*,video/*" multiple aria-label="Thêm ảnh hoặc video dự án AdaptiveLearning VNPOST" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Thêm ảnh / video</label>
-                <button class="gallery-clear" type="button">Xoá hết</button>
-                <span class="gallery-meta">Chưa có media</span>
+                <span class="gallery-meta">1 ảnh · 1 video</span>
               </div>
             </div>
             <div class="project-body">
@@ -661,28 +631,26 @@
 
         <article class="project">
           <div class="project-main">
-            <div class="media-gallery" data-gallery data-title="MobiFone Campaign">
+            <div class="media-gallery has-media has-multiple" data-gallery data-title="MobiFone Campaign">
               <div class="gallery-stage">
-                <div class="gallery-empty">
-                  <span class="slot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
-                  <span class="slot-title">Media dự án MobiFone Campaign</span>
-                  <span class="slot-hint">Thêm ảnh dashboard chiến dịch, customer journey — hoặc video demo luồng gửi. Chọn nhiều file cùng lúc.</span>
-                  <span class="slot-types"><span>ẢNH</span><span>VIDEO MP4 / WEBM</span><span>NHIỀU FILE</span></span>
-                </div>
                 <div class="gallery-view">
-                  <img class="gallery-main-img" alt="Media dự án MobiFone Campaign Management" />
+                  <img class="gallery-main-img active" src="assets/mobifone/mobifone-1.png" alt="MobiFone Campaign Management — Tổng quan chiến dịch" />
                   <video class="gallery-main-video" controls playsinline preload="metadata" aria-label="Video dự án MobiFone Campaign"></video>
-                  <div class="gallery-topbar"><span class="gallery-counter">1 / 1</span><span class="gallery-type-badge">Ảnh</span></div>
-                  <button class="gallery-nav prev" type="button" aria-label="Media trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-                  <button class="gallery-nav next" type="button" aria-label="Media tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-                  <div class="gallery-caption"></div>
+                  <div class="gallery-topbar"><span class="gallery-counter">1 / 5</span><span class="gallery-type-badge">Ảnh</span></div>
+                  <button class="gallery-nav prev" type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <button class="gallery-nav next" type="button" aria-label="Ảnh tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+                  <div class="gallery-caption">Tổng quan chiến dịch</div>
                 </div>
               </div>
-              <div class="gallery-thumbs" aria-label="Danh sách ảnh và video dự án MobiFone Campaign"></div>
+              <div class="gallery-thumbs" aria-label="Danh sách ảnh dự án MobiFone Campaign">
+                <button class="thumb is-active" type="button" data-kind="image" data-src="assets/mobifone/mobifone-1.png" data-name="Tổng quan chiến dịch" aria-label="Xem ảnh 1: Tổng quan chiến dịch"><img src="assets/mobifone/mobifone-1.png" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-kind="image" data-src="assets/mobifone/mobifone-2.png" data-name="Customer Journey — mời D120 qua SMS, rẽ nhánh theo trả lời 9199" aria-label="Xem ảnh 2: Customer Journey mời D120 qua SMS"><img src="assets/mobifone/mobifone-2.png" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-kind="image" data-src="assets/mobifone/mobifone-3.png" data-name="Hồ sơ chiến dịch" aria-label="Xem ảnh 3: Hồ sơ chiến dịch"><img src="assets/mobifone/mobifone-3.png" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-kind="image" data-src="assets/mobifone/mobifone-4.png" data-name="Hiệu quả chiến dịch" aria-label="Xem ảnh 4: Hiệu quả chiến dịch"><img src="assets/mobifone/mobifone-4.png" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-kind="image" data-src="assets/mobifone/mobifone-5.png" data-name="Hỏi đáp AI" aria-label="Xem ảnh 5: Hỏi đáp AI"><img src="assets/mobifone/mobifone-5.png" alt="" loading="lazy" /></button>
+              </div>
               <div class="gallery-footer">
-                <label class="gallery-add"><input type="file" accept="image/*,video/*" multiple aria-label="Thêm ảnh hoặc video dự án MobiFone Campaign" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Thêm ảnh / video</label>
-                <button class="gallery-clear" type="button">Xoá hết</button>
-                <span class="gallery-meta">Chưa có media</span>
+                <span class="gallery-meta">5 ảnh chụp hệ thống</span>
               </div>
             </div>
             <div class="project-body">
@@ -716,37 +684,71 @@
           </div>
         </article>
 
+        <div class="subsec-head"><h3>Dự án bổ sung tại Itelecom</h3><span class="rule"></span></div>
+
         <article class="project">
           <div class="project-main">
-            <div class="media-gallery" data-gallery data-title="GPS Tracking Container">
-              <div class="gallery-stage">
+            <div class="media-gallery" data-title="VoIP">
+              <div class="gallery-stage is-empty">
                 <div class="gallery-empty">
-                  <span class="slot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
-                  <span class="slot-title">Media dự án GPS Tracking</span>
-                  <span class="slot-hint">Thêm ảnh thiết bị, bản đồ hành trình — hoặc video theo dõi container. Hỗ trợ nhiều ảnh + video.</span>
-                  <span class="slot-types"><span>ẢNH</span><span>VIDEO MP4 / WEBM</span><span>NHIỀU FILE</span></span>
-                </div>
-                <div class="gallery-view">
-                  <img class="gallery-main-img" alt="Media dự án GPS Tracking Container" />
-                  <video class="gallery-main-video" controls playsinline preload="metadata" aria-label="Video dự án GPS Tracking Container"></video>
-                  <div class="gallery-topbar"><span class="gallery-counter">1 / 1</span><span class="gallery-type-badge">Ảnh</span></div>
-                  <button class="gallery-nav prev" type="button" aria-label="Media trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-                  <button class="gallery-nav next" type="button" aria-label="Media tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-                  <div class="gallery-caption"></div>
+                  <span class="slot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                  <span class="slot-title">Media dự án VoIP</span>
+                  <span class="slot-hint">Ảnh giao diện gọi điện, gọi video và nhắn tin sẽ được bổ sung sau.</span>
+                  <span class="slot-types"><span>ẢNH</span><span>VIDEO MP4 / WEBM</span></span>
                 </div>
               </div>
-              <div class="gallery-thumbs" aria-label="Danh sách ảnh và video dự án GPS Tracking"></div>
               <div class="gallery-footer">
-                <label class="gallery-add"><input type="file" accept="image/*,video/*" multiple aria-label="Thêm ảnh hoặc video dự án GPS Tracking Container" /><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Thêm ảnh / video</label>
-                <button class="gallery-clear" type="button">Xoá hết</button>
-                <span class="gallery-meta">Chưa có media</span>
+                <span class="gallery-meta">Chưa có ảnh / video</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <div>
+                  <h3>VoIP — Gọi điện app-to-phone, gọi video và nhắn tin</h3>
+                  <p class="subtitle">Nền tảng liên lạc thời gian thực từ trình duyệt: gọi ra mạng PSTN, gọi thoại/video giữa người dùng và nhắn tin</p>
+                </div>
+                <span class="date-badge">11/2026</span>
+              </div>
+              <div class="tags">
+                <span class="tag">Java 25</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">React</span><span class="tag">SIP.js / WebRTC</span><span class="tag">FusionPBX / FreeSWITCH</span>
+              </div>
+              <ul class="points">
+                <li>Xây dựng luồng <b>app-to-phone</b> quay số di động và cố định Việt Nam từ trình duyệt; API Spring Boot <b>chuẩn hóa số theo E.164</b>, xác định đích gọi nội bộ hoặc qua PSTN và hỗ trợ chọn gọi qua PSTN ngay từ hội thoại.</li>
+                <li>Viết <b>dialplan FreeSWITCH</b> để giới hạn tuyến PSTN cho máy nhánh đã xác thực; chuẩn bị cấu hình SIP gateway OpenVox SWG-M204 trên FusionPBX và tích hợp <b>FusionPBX REST API</b> để tự động cấp máy nhánh.</li>
+                <li>Phát triển <b>gọi thoại và video hai chiều</b> giữa người dùng bằng SIP.js qua WSS và WebRTC, hỗ trợ điều khiển mic/camera, hiển thị cuộc gọi nhỡ và gọi lại từ lịch sử.</li>
+                <li>Xây dựng <b>nhắn tin trực tiếp</b>, đồng bộ tin nhắn khi người nhận kết nối lại, lưu lịch sử hội thoại và cuộc gọi trong PostgreSQL; hỗ trợ SIP MESSAGE với máy nhánh ngoài ứng dụng.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-main">
+            <div class="media-gallery has-media has-multiple" data-gallery data-title="GPS Tracking Container">
+              <div class="gallery-stage">
+                <div class="gallery-view">
+                  <img class="gallery-main-img active" src="assets/gps/gps-1.png" alt="GPS Tracking Container — Bản đồ vị trí thiết bị XTR101" />
+                  <video class="gallery-main-video" controls playsinline preload="metadata" aria-label="Video dự án GPS Tracking Container"></video>
+                  <div class="gallery-topbar"><span class="gallery-counter">1 / 3</span><span class="gallery-type-badge">Ảnh</span></div>
+                  <button class="gallery-nav prev" type="button" aria-label="Ảnh trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <button class="gallery-nav next" type="button" aria-label="Ảnh tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+                  <div class="gallery-caption">Bản đồ vị trí thiết bị XTR101</div>
+                </div>
+              </div>
+              <div class="gallery-thumbs" aria-label="Danh sách ảnh dự án GPS Tracking Container">
+                <button class="thumb is-active" type="button" data-kind="image" data-src="assets/gps/gps-1.png" data-name="Bản đồ vị trí thiết bị XTR101" aria-label="Xem ảnh 1: Bản đồ vị trí thiết bị XTR101"><img src="assets/gps/gps-1.png" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-kind="image" data-src="assets/gps/gps-2.png" data-name="Thông tin thiết bị, route playback và raw readings" aria-label="Xem ảnh 2: Thông tin thiết bị, route playback và raw readings"><img src="assets/gps/gps-2.png" alt="" loading="lazy" /></button>
+                <button class="thumb" type="button" data-kind="image" data-src="assets/gps/gps-3.png" data-name="Thiết bị D2S gắn trên container và bản vẽ vỏ" aria-label="Xem ảnh 3: Thiết bị D2S gắn trên container và bản vẽ vỏ"><img src="assets/gps/gps-3.png" alt="" loading="lazy" /></button>
+              </div>
+              <div class="gallery-footer">
+                <span class="gallery-meta">3 ảnh chụp hệ thống &amp; thiết bị</span>
               </div>
             </div>
             <div class="project-body">
               <div class="project-top">
                 <div>
                   <h3>GPS Tracking Container — Theo dõi thiết bị</h3>
-                  <p class="subtitle">Dự án bổ sung tại Itelecom: firmware thiết bị GPS và backend quản lý hành trình container đường sắt</p>
+                  <p class="subtitle">Firmware thiết bị GPS và backend quản lý hành trình container đường sắt</p>
                 </div>
                 <span class="date-badge">03/2026 — 04/2026</span>
               </div>
@@ -864,45 +866,28 @@
           });
         });
 
-        // Project media galleries: 1 hoặc nhiều ảnh + video (xem trước trong phiên này)
+        // Project media galleries co dinh: anh/video that cua tung du an, chi de xem
         document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
           var title = gallery.getAttribute('data-title') || 'Dự án';
-          var input = gallery.querySelector('input[type="file"]');
           var mainImg = gallery.querySelector('.gallery-main-img');
           var mainVideo = gallery.querySelector('.gallery-main-video');
           var counter = gallery.querySelector('.gallery-counter');
           var badge = gallery.querySelector('.gallery-type-badge');
           var caption = gallery.querySelector('.gallery-caption');
-          var thumbsWrap = gallery.querySelector('.gallery-thumbs');
-          var meta = gallery.querySelector('.gallery-meta');
-          var clearBtn = gallery.querySelector('.gallery-clear');
           var prevBtn = gallery.querySelector('.gallery-nav.prev');
           var nextBtn = gallery.querySelector('.gallery-nav.next');
           var stage = gallery.querySelector('.gallery-stage');
-          var items = []; // {url, kind: 'image'|'video', name}
+          var thumbBtns = Array.prototype.slice.call(gallery.querySelectorAll('.thumb'));
+          var items = thumbBtns.map(function (b) {
+            return { url: b.getAttribute('data-src'), kind: b.getAttribute('data-kind') || 'image', name: b.getAttribute('data-name') || '' };
+          });
           var idx = 0;
 
-          function isVideoFile(f) { return f.type && f.type.indexOf('video/') === 0; }
-          function isImageFile(f) { return f.type && f.type.indexOf('image/') === 0; }
-
           function render() {
-            var has = items.length > 0;
-            gallery.classList.toggle('has-media', has);
-            gallery.classList.toggle('has-multiple', items.length > 1);
-            if (!has) {
-              mainImg.removeAttribute('src'); mainImg.classList.remove('active');
-              mainVideo.removeAttribute('src'); mainVideo.classList.remove('active');
-              try { mainVideo.pause(); } catch (e) {}
-              if (counter) counter.textContent = '0 / 0';
-              if (caption) caption.textContent = '';
-              if (meta) meta.textContent = 'Chưa có media';
-              thumbsWrap.innerHTML = '';
-              return;
-            }
+            if (!items.length) return;
             if (idx < 0) idx = 0;
             if (idx >= items.length) idx = items.length - 1;
             var cur = items[idx];
-            // main view
             if (cur.kind === 'video') {
               mainImg.classList.remove('active'); mainImg.removeAttribute('src');
               if (mainVideo.getAttribute('src') !== cur.url) mainVideo.src = cur.url;
@@ -911,108 +896,27 @@
             } else {
               try { mainVideo.pause(); } catch (e) {}
               mainVideo.classList.remove('active'); mainVideo.removeAttribute('src');
-              mainImg.src = cur.url; mainImg.alt = 'Media ' + title + ' — ' + cur.name;
+              mainImg.src = cur.url; mainImg.alt = title + ' \u2014 ' + cur.name;
               mainImg.classList.add('active');
               if (badge) badge.textContent = 'Ảnh';
             }
             if (counter) counter.textContent = (idx + 1) + ' / ' + items.length;
             if (caption) caption.textContent = cur.name;
-            if (meta) {
-              var nImg = items.filter(function (i) { return i.kind === 'image'; }).length;
-              var nVid = items.length - nImg;
-              var parts = [];
-              if (nImg) parts.push(nImg + ' ảnh');
-              if (nVid) parts.push(nVid + ' video');
-              meta.textContent = parts.join(' · ') || (items.length + ' media');
-            }
-            // thumbs
-            thumbsWrap.innerHTML = '';
-            items.forEach(function (it, i) {
-              var b = document.createElement('button');
-              b.type = 'button';
-              b.className = 'thumb' + (i === idx ? ' is-active' : '');
-              b.setAttribute('aria-label', 'Xem ' + (it.kind === 'video' ? 'video' : 'ảnh') + ' ' + (i + 1) + ': ' + it.name);
-              if (it.kind === 'video') {
-                var v = document.createElement('video');
-                v.src = it.url; v.muted = true; v.playsInline = true; v.preload = 'metadata';
-                b.appendChild(v);
-                var play = document.createElement('span');
-                play.className = 'thumb-play';
-                play.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-                b.appendChild(play);
-              } else {
-                var im = document.createElement('img');
-                im.src = it.url; im.alt = ''; im.loading = 'lazy';
-                b.appendChild(im);
-              }
-              var rm = document.createElement('span');
-              rm.className = 'thumb-remove'; rm.textContent = '×'; rm.title = 'Xoá media này';
-              rm.setAttribute('role', 'button'); rm.setAttribute('aria-label', 'Xoá media này');
-              rm.addEventListener('click', function (ev) {
-                ev.stopPropagation();
-                var removed = items.splice(i, 1)[0];
-                try { URL.revokeObjectURL(removed.url); } catch (e) {}
-                if (idx >= items.length) idx = Math.max(0, items.length - 1);
-                render();
-                showToast('Đã xoá 1 media khỏi ' + title);
-              });
-              b.appendChild(rm);
-              b.addEventListener('click', function () { idx = i; render(); });
-              thumbsWrap.appendChild(b);
-            });
+            thumbBtns.forEach(function (b, i) { b.classList.toggle('is-active', i === idx); });
           }
 
-          function addFiles(fileList) {
-            if (!fileList || !fileList.length) return;
-            var added = 0;
-            Array.prototype.forEach.call(fileList, function (f) {
-              if (!isImageFile(f) && !isVideoFile(f)) return;
-              var url = URL.createObjectURL(f);
-              items.push({ url: url, kind: isVideoFile(f) ? 'video' : 'image', name: f.name || (isVideoFile(f) ? 'Video' : 'Ảnh') });
-              added++;
-            });
-            if (added) {
-              if (items.length === added) idx = 0; else idx = items.length - added;
-              // if only one batch and it was first, stay at 0; otherwise jump to first newly added for feedback
-              if (items.length - added === 0) idx = 0;
-              render();
-              showToast('Đã thêm ' + added + ' media cho ' + title + ' (' + items.length + ' media)');
-            } else {
-              showToast('Chỉ hỗ trợ file ảnh hoặc video');
-            }
-          }
-
-          if (input) {
-            input.addEventListener('change', function () {
-              addFiles(input.files);
-              input.value = '';
-            });
-          }
+          thumbBtns.forEach(function (b, i) {
+            b.addEventListener('click', function () { idx = i; render(); });
+          });
           if (prevBtn) prevBtn.addEventListener('click', function () {
-            if (!items.length) return;
+            if (items.length < 2) return;
             idx = (idx - 1 + items.length) % items.length; render();
           });
           if (nextBtn) nextBtn.addEventListener('click', function () {
-            if (!items.length) return;
+            if (items.length < 2) return;
             idx = (idx + 1) % items.length; render();
           });
-          if (clearBtn) clearBtn.addEventListener('click', function () {
-            items.forEach(function (it) { try { URL.revokeObjectURL(it.url); } catch (e) {} });
-            items = []; idx = 0; render();
-            showToast('Đã xoá hết media của ' + title);
-          });
-          // Drag & drop lên khung media
           if (stage) {
-            ['dragenter', 'dragover'].forEach(function (evName) {
-              stage.addEventListener(evName, function (e) { e.preventDefault(); stage.style.outline = '2px dashed var(--accent)'; stage.style.outlineOffset = '-6px'; });
-            });
-            ['dragleave', 'drop'].forEach(function (evName) {
-              stage.addEventListener(evName, function (e) { e.preventDefault(); stage.style.outline = ''; });
-            });
-            stage.addEventListener('drop', function (e) {
-              if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
-            });
-            // Vuốt trái/phải trên mobile để chuyển media
             var touchX = null;
             stage.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
             stage.addEventListener('touchend', function (e) {
